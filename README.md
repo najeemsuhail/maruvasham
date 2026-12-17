@@ -112,3 +112,4 @@ node scripts/create-short.mjs EP06_my-slug --doc Episodes/EP06_my-slug/01_Script
    npm run render       # Full YouTube 16:9 export -> ../05_Exports/YouTube_16x9/
    ```
    *(No burned-in captions by default — the `.srt` saved in `03_Assets/Subtitles/` can be uploaded directly to YouTube as toggleable CC.)*
+"# maruvasham" 
