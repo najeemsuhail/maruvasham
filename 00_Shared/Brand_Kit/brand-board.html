@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[PODCAST_NAME] — Interactive Brand Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600&family=Noto+Serif+Malayalam:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --amber: #D98A2B;
+      --parchment: #F4DFBE;
+      --espresso: #2B1810;
+      --terracotta: #B85D3B;
+      --cream: #FAF2E4;
+      --scrim: rgba(43, 24, 16, 0.75);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1B100B;
+      color: var(--cream);
+      font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
+      line-height: 1.6;
+      padding: 32px 24px 64px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; border-bottom: 1px solid rgba(244, 223, 190, 0.2); padding-bottom: 20px; margin-bottom: 32px;
+    }
+    h1 {
+      font-family: 'Playfair Display', 'Noto Serif Malayalam', serif;
+      color: var(--parchment); font-size: 2rem; font-weight: 700;
+    }
+    .subtitle { color: var(--amber); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .name-editor {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(244, 223, 190, 0.08); padding: 8px 12px; border-radius: 8px;
+      border: 1px solid rgba(217, 138, 43, 0.35);
+    }
+    .name-editor label { font-size: 0.8rem; color: var(--parchment); }
+    .name-editor input {
+      background: var(--espresso); color: var(--cream); border: 1px solid var(--amber);
+      border-radius: 6px; padding: 6px 10px; font-size: 0.9rem; width: 210px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif; color: var(--parchment);
+      font-size: 1.35rem; margin: 32px 0 14px;
+    }
+    .swatches {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px;
+    }
+    .swatch {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(244,223,190,0.14);
+      border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.15s ease;
+    }
+    .swatch:hover { transform: translateY(-2px); border-color: var(--amber); }
+    .swatch-color { height: 76px; }
+    .swatch-info { padding: 10px 12px; font-size: 0.85rem; }
+    .swatch-hex { font-family: monospace; color: var(--amber); font-size: 0.8rem; }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px;
+    }
+    .btn {
+      background: rgba(244, 223, 190, 0.08); color: var(--parchment);
+      border: 1px solid rgba(244, 223, 190, 0.25); padding: 8px 14px; border-radius: 8px;
+      cursor: pointer; font-size: 0.85rem; transition: all 0.15s ease;
+    }
+    .btn.active, .btn:hover { background: var(--amber); color: var(--espresso); border-color: var(--amber); font-weight: 600; }
+    select {
+      background: var(--espresso); color: var(--cream); border: 1px solid rgba(244,223,190,0.3);
+      padding: 8px 12px; border-radius: 8px; font-size: 0.85rem;
+    }
+
+    .stage-wrap {
+      display: flex; justify-content: center; background: #120A07;
+      border: 1px solid rgba(244, 223, 190, 0.15); border-radius: 14px; padding: 24px;
+    }
+    .frame {
+      position: relative; overflow: hidden; border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65); background: var(--espresso);
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+    .frame.ratio-16x9 { width: 820px; max-width: 100%; aspect-ratio: 16 / 9; }
+    .frame.ratio-9x16 { width: 340px; max-width: 100%; aspect-ratio: 9 / 16; }
+    .frame.ratio-1x1  { width: 480px; max-width: 100%; aspect-ratio: 1 / 1; }
+
+    .frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      animation: kenburns 20s ease-in-out infinite alternate;
+    }
+    @keyframes kenburns {
+      from { transform: scale(1.00); }
+      to   { transform: scale(1.07); }
+    }
+    .scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(43,24,16,0.22) 0%, rgba(43,24,16,0.0) 45%, rgba(43,24,16,0.82) 100%);
+      pointer-events: none;
+    }
+    .frame-top {
+      position: absolute; top: 20px; left: 24px; right: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--parchment); text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .frame-bottom {
+      position: absolute; bottom: 24px; left: 28px; right: 28px; text-align: center;
+    }
+    .pull-quote {
+      font-family: 'Noto Serif Malayalam', 'Playfair Display', serif;
+      color: var(--cream); font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      font-weight: 600; line-height: 1.45; margin-bottom: 14px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.75);
+    }
+    .waveform {
+      display: flex; justify-content: center; align-items: center; gap: 4px; height: 28px;
+    }
+    .bar {
+      width: 3px; background: var(--amber); border-radius: 3px; opacity: 0.9;
+      animation: wave 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes wave {
+      from { height: 6px; opacity: 0.55; }
+      to   { height: 26px; opacity: 0.95; }
+    }
+    .type-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+    }
+    .type-card {
+      background: var(--parchment); color: var(--espresso); padding: 20px; border-radius: 10px;
+    }
+    .type-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--terracotta); margin-bottom: 6px; font-weight: 600; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--amber); color: var(--espresso);
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.85rem;
+      opacity: 0; transition: opacity 0.2s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="subtitle">Brand Design System · Golden Parchment &amp; Espresso</div>
+        <h1 id="brandTitle">[PODCAST_NAME]</h1>
+      </div>
+      <div class="name-editor">
+        <label for="showNameInput">Show Name:</label>
+        <input id="showNameInput" type="text" value="[PODCAST_NAME]" placeholder="Type show name..." />
+      </div>
+    </header>
+
+    <h2>1. Color Palette (Click to copy hex)</h2>
+    <div class="swatches">
+      <div class="swatch" onclick="copyHex('#D98A2B')"><div class="swatch-color" style="background:#D98A2B"></div><div class="swatch-info"><strong>Warm Amber</strong><div class="swatch-hex">#D98A2B · Waveform &amp; Accent</div></div></div>
+      <div class="swatch" onclick="copyHex('#F4DFBE')"><div class="swatch-color" style="background:#F4DFBE"></div><div class="swatch-info"><strong>Parchment</strong><div class="swatch-hex">#F4DFBE · Title Cards &amp; Surface</div></div></div>
+      <div class="swatch" onclick="copyHex('#2B1810')"><div class="swatch-color" style="background:#2B1810"></div><div class="swatch-info"><strong>Deep Espresso</strong><div class="swatch-hex">#2B1810 · Ink &amp; Scrims</div></div></div>
+      <div class="swatch" onclick="copyHex('#B85D3B')"><div class="swatch-color" style="background:#B85D3B"></div><div class="swatch-info"><strong>Soft Terracotta</strong><div class="swatch-hex">#B85D3B · Chapter Badges</div></div></div>
+      <div class="swatch" onclick="copyHex('#FAF2E4')"><div class="swatch-color" style="background:#FAF2E4"></div><div class="swatch-info"><strong>Warm Cream</strong><div class="swatch-hex">#FAF2E4 · Video Captions</div></div></div>
+    </div>
+
+    <h2>2. Interactive Aspect Ratio &amp; Chapter Visualizer</h2>
+    <div class="controls">
+      <button class="btn active" onclick="setRatio('16x9', this)">16:9 YouTube</button>
+      <button class="btn" onclick="setRatio('9x16', this)">9:16 Reels / Shorts</button>
+      <button class="btn" onclick="setRatio('1x1', this)">1:1 Square Quote</button>
+      <select id="chapterSelect" onchange="setChapter(this.value)">
+        <option value="../02_Assets/Chapters_PNG/Golden Hour Within.png">01 · Golden Hour Within</option>
+        <option value="../02_Assets/Chapters_PNG/Hopeful Nursery Dreams.png">02 · Hopeful Nursery Dreams</option>
+        <option value="../02_Assets/Chapters_PNG/Exhausted Mother’s Midnight Nursery.png">03 · Midnight Nursery</option>
+        <option value="../02_Assets/Chapters_PNG/Balancing Work, Motherhood, and Home.png">04 · Balancing Work &amp; Home</option>
+        <option value="../02_Assets/Chapters_PNG/Golden Double-Exposure Artist at Sunset.png">05 · Artist at Sunset</option>
+        <option value="../02_Assets/Chapters_PNG/Golden Dreams_ A Life in Layers.png">06 · A Life in Layers</option>
+        <option value="../02_Assets/Chapters_PNG/Golden Family Memories, Quiet Solitude.png">07 · Quiet Solitude</option>
+        <option value="../02_Assets/Chapters_PNG/Golden Threads of Family Life.png">08 · Golden Threads</option>
+        <option value="../02_Assets/Chapters_PNG/Golden Double-Exposure Motherhood.png">09 · Motherhood</option>
+      </select>
+    </div>
+
+    <div class="stage-wrap">
+      <div id="previewFrame" class="frame ratio-16x9">
+        <img id="chapterImg" src="../02_Assets/Chapters_PNG/Golden Hour Within.png" alt="Chapter artwork" />
+        <div class="scrim"></div>
+        <div class="frame-top">
+          <span id="frameBrand">[PODCAST_NAME]</span>
+          <span>EP 01 · MOTHERHOOD</span>
+        </div>
+        <div class="frame-bottom">
+          <div class="pull-quote">“ഒരു കുഞ്ഞിനെ വളർത്തേണ്ടത്, അമ്മയെയും സംരക്ഷിച്ചുകൊണ്ടാണ്.”</div>
+          <div class="waveform" id="waveform"></div>
+        </div>
+      </div>
+    </div>
+
+    <h2>3. Typography Specimen (Malayalam + English)</h2>
+    <div class="type-grid">
+      <div class="type-card">
+        <div class="type-label">Display · Noto Serif Malayalam + Playfair Display</div>
+        <div style="font-family:'Noto Serif Malayalam','Playfair Display',serif; font-size:1.35rem; font-weight:700; line-height:1.4;">
+          അവൾ ഒരു അമ്മയാണ്.<br />She is also an individual.
+        </div>
+      </div>
+      <div class="type-card">
+        <div class="type-label">Captions &amp; UI · Noto Sans Malayalam + Inter</div>
+        <div style="font-family:'Noto Sans Malayalam','Inter',sans-serif; font-size:1rem; line-height:1.5;">
+          “നിനക്ക് എന്തെങ്കിലും സഹായം വേണോ?” — Parenting is a shared responsibility.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Copied!</div>
+  <script>
+    const wave = document.getElementById('waveform');
+    for (let i = 0; i < 28; i++) {
+      const b = document.createElement('div');
+      b.className = 'bar';
+      b.style.animationDelay = (i * 0.07) + 's';
+      wave.appendChild(b);
+    }
+    document.getElementById('showNameInput').addEventListener('input', (e) => {
+      const val = e.target.value || '[PODCAST_NAME]';
+      document.getElementById('brandTitle').textContent = val;
+      document.getElementById('frameBrand').textContent = val;
+    });
+    function setRatio(r, btn) {
+      document.querySelectorAll('.controls .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('previewFrame').className = 'frame ratio-' + r;
+    }
+    function setChapter(src) {
+      document.getElementById('chapterImg').src = src;
+    }
+    function copyHex(hex) {
+      navigator.clipboard.writeText(hex);
+      const t = document.getElementById('toast');
+      t.textContent = 'Copied ' + hex;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1400);
+    }
+  </script>
+</body>
+</html>

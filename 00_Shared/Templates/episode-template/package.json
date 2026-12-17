@@ -1,0 +1,14 @@
+{
+  "name": "{{EPISODE_ID}}",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-subtitles": "node scripts/sync-subtitles.mjs",
+    "sync-chapters": "node ../../../scripts/sync-chapters.mjs {{EPISODE_FOLDER}}",
+    "dev": "npx --yes hyperframes@0.9.104 preview",
+    "check": "npx --yes hyperframes@0.9.104 check",
+    "render": "npx --yes hyperframes@0.9.104 render -o ../05_Exports/YouTube_16x9/{{EPISODE_FOLDER}}_full.mp4",
+    "render:ffmpeg": "node ../../../scripts/render-ffmpeg.mjs {{EPISODE_FOLDER}}",
+    "publish": "npx --yes hyperframes@0.9.104 publish"
+  }
+}

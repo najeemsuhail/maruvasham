@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #2B1810;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="60"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <audio
+        id="voiceover"
+        class="clip"
+        src="assets/audio/episode.mp3"
+        data-start="0"
+        data-duration="60"
+        data-volume="1"
+        data-track-index="0"
+      ></audio>
+      <div
+        id="ch01"
+        data-composition-id="ch01"
+        data-composition-src="compositions/ch01.html"
+        data-start="0"
+        data-duration="60"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1;"
+      ></div>
+      <div
+        id="hud"
+        data-composition-id="hud"
+        data-composition-src="compositions/hud-overlay.html"
+        data-start="0"
+        data-duration="60"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2;"
+      ></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

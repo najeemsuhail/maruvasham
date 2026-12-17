@@ -1,0 +1,6 @@
+{
+  "id": "{{EPISODE_ID}}",
+  "name": "{{EPISODE_FOLDER}}",
+  "title": "{{EPISODE_TITLE}}",
+  "createdAt": "{{CREATED_AT}}"
+}

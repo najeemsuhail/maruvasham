@@ -1,0 +1,108 @@
+<template>
+  <style>
+@font-face {
+  font-family: 'Noto Serif Malayalam';
+  src: url('assets/fonts/NotoSerifMalayalam.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Malayalam';
+  src: url('assets/fonts/NotoSansMalayalam.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #hud-title {
+      position: absolute;
+      top: 96px;
+      left: 168px;
+      padding: 10px 24px;
+      border-radius: 12px;
+      background: rgba(43, 24, 16, 0.76);
+      border: 1px solid rgba(217, 138, 43, 0.38);
+      font-family: 'Noto Serif Malayalam', 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #FAF2E4;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.01em;
+    }
+    #hud-waveform {
+      position: absolute;
+      top: 96px;
+      right: 168px;
+      height: 58px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: rgba(43, 24, 16, 0.76);
+      border: 1px solid rgba(217, 138, 43, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .wf-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #D98A2B;
+      margin-right: 8px;
+      box-shadow: 0 0 10px rgba(217, 138, 43, 0.85);
+    }
+    .wf-bar {
+      width: 3px;
+      height: 24px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #F4DFBE 0%, #D98A2B 100%);
+      opacity: 0.9;
+      transform-origin: center center;
+    }
+  </style>
+  <div id="root" data-composition-id="hud" data-duration="60" data-width="1920" data-height="1080">
+    <div id="hud-title" class="clip" data-start="0" data-duration="60">{{EPISODE_TITLE}}</div>
+    <div id="hud-waveform" class="clip" data-start="0" data-duration="60">
+      <div class="wf-dot" id="wf-dot"></div>
+      <div class="wf-bar" id="wf-bar-0"></div>
+      <div class="wf-bar" id="wf-bar-1"></div>
+      <div class="wf-bar" id="wf-bar-2"></div>
+      <div class="wf-bar" id="wf-bar-3"></div>
+      <div class="wf-bar" id="wf-bar-4"></div>
+      <div class="wf-bar" id="wf-bar-5"></div>
+      <div class="wf-bar" id="wf-bar-6"></div>
+      <div class="wf-bar" id="wf-bar-7"></div>
+      <div class="wf-bar" id="wf-bar-8"></div>
+      <div class="wf-bar" id="wf-bar-9"></div>
+      <div class="wf-bar" id="wf-bar-10"></div>
+      <div class="wf-bar" id="wf-bar-11"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const totalDuration = 60;
+    tl.fromTo("#hud-title", { opacity: 0 }, { opacity: 0.95, duration: 1.2, ease: "power2.out" }, 0);
+    tl.fromTo("#hud-waveform", { opacity: 0 }, { opacity: 0.95, duration: 1.2, ease: "power2.out" }, 0);
+    tl.fromTo("#wf-dot", { opacity: 0.45, scale: 0.85 }, { opacity: 1, scale: 1.15, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: Math.floor(totalDuration / 1.1) - 1 }, 0);
+    for (let i = 0; i < 12; i++) {
+      const centerWeight = 1 - Math.abs(i - 5.5) / 7;
+      const minS = 0.22 + ((i * 3) % 5) * 0.04;
+      const maxS = Math.min(1.0, (0.55 + ((i * 7) % 6) * 0.07) * (0.65 + 0.45 * centerWeight));
+      const dur = 0.36 + ((i * 5) % 7) * 0.05;
+      const delay = (i * 0.07) % 0.5;
+      const reps = Math.max(0, Math.floor((totalDuration - delay) / dur) - 1);
+      tl.fromTo(
+        `#wf-bar-${i}`,
+        { scaleY: minS },
+        { scaleY: maxS, duration: dur, ease: "sine.inOut", yoyo: true, repeat: reps },
+        delay
+      );
+    }
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

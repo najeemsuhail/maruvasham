@@ -1,0 +1,57 @@
+{
+  "brand": {
+    "name": "[PODCAST_NAME]",
+    "tagline": "Reflective Malayalam & English Podcast on Motherhood & Parenting",
+    "aesthetic": "Golden Parchment & Espresso — Literary Editorial"
+  },
+  "colors": {
+    "warmAmber": "#D98A2B",
+    "parchment": "#F4DFBE",
+    "deepEspresso": "#2B1810",
+    "softTerracotta": "#B85D3B",
+    "warmCream": "#FAF2E4",
+    "espressoScrim": "rgba(43, 24, 16, 0.72)"
+  },
+  "typography": {
+    "display": {
+      "malayalam": "Noto Serif Malayalam",
+      "latin": "Playfair Display",
+      "weights": [600, 700]
+    },
+    "bodyAndCaptions": {
+      "malayalam": "Noto Sans Malayalam",
+      "latin": "Inter",
+      "weights": [400, 500, 600],
+      "lineHeightMalayalam": 1.45
+    }
+  },
+  "motion": {
+    "kenBurns": {
+      "scaleStart": 1.0,
+      "scaleEnd": 1.06,
+      "durationSeconds": 20,
+      "chapterDissolveSeconds": 1.4
+    },
+    "waveform": {
+      "color": "#D98A2B",
+      "opacity": 0.85,
+      "heightPx": 32,
+      "style": "minimal-bars"
+    },
+    "pausePullQuote": {
+      "fadeInMs": 400,
+      "holdMs": 4000,
+      "fadeOutMs": 400
+    }
+  },
+  "formats": {
+    "youtube16x9": { "width": 1920, "height": 1080, "safeMarginX": 96, "safeMarginY": 72 },
+    "reels9x16": { "width": 1080, "height": 1920, "safeMarginX": 80, "safeTop": 260, "safeBottom": 380 },
+    "square1x1": { "width": 1080, "height": 1080, "safeMargin": 80 }
+  },
+  "audio": {
+    "youtubeLufs": -14,
+    "podcastFeedLufs": -16,
+    "truePeakDb": -1.0
+  }
+}

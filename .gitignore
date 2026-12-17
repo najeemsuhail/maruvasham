@@ -1,0 +1,15 @@
+.env
+/.env
+.elevenlabs_cache/
+.indicf5_cache/
+node_modules/
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+.DS_Store
+Thumbs.db
+
+# Episode content, generated media, and shared audio/video libraries (commit code only)
+Episodes/
+00_Shared/Audio_Library/
+00_Shared/Visual_Library/
