@@ -46,7 +46,7 @@ const subdirs = [
   "01_Script",
   "02_Audio/Raw",
   "02_Audio/Final_Mix",
-  "03_Assets/Chapters_PNG",
+  "03_Assets/Chapters_Visuals",
   "03_Assets/Shorts_9x16",
   "03_Assets/Subtitles",
   "05_Exports/YouTube_16x9",
@@ -89,6 +89,6 @@ console.log("");
 console.log("Next steps:");
 console.log(`  1. Put script in:       Episodes/${epFolderName}/01_Script/`);
 console.log(`  2. Put final audio in:  Episodes/${epFolderName}/02_Audio/Final_Mix/ (and 04_HyperFrames/assets/audio/episode.mp3)`);
-console.log(`  3. Put chapter PNGs in: Episodes/${epFolderName}/03_Assets/Chapters_PNG/ (and 04_HyperFrames/assets/chapters/)`);
+console.log(`  3. Put chapter visuals in: Episodes/${epFolderName}/03_Assets/Chapters_Visuals/ (and 04_HyperFrames/assets/chapters/)`);
 console.log(`  4. Put .srt file in:    Episodes/${epFolderName}/03_Assets/Subtitles/ (and 04_HyperFrames/assets/subtitles/)`);
 console.log(`  5. Preview & render:    cd Episodes/${epFolderName}/04_HyperFrames && npm run sync-subtitles && npm run dev`);

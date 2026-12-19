@@ -17,7 +17,8 @@ lifestories/
 │       │   ├── Raw/                 # Raw voiceover recordings
 │       │   └── Final_Mix/           # Mastered audio (-14 LUFS .mp3)
 │       ├── 03_Assets/
-│       │   ├── Chapters_PNG/        # Chapter artwork PNGs
+│       │   ├── Chapters_Visuals/    # Chapter visuals (images, GIFs, B-roll MP4s, or ch01/ subfolders)
+│       │   ├── Shorts_9x16/         # 9:16 Shorts visuals (short01/, short02/, ...)
 │       │   ├── Subtitles/           # Synced .srt file
 │       │   ├── chapters.json        # Exact chapter timestamps from TTS alignment
 │       │   └── youtube_chapters.txt # Copy-paste YouTube description timestamps (00:00 ...)
@@ -31,7 +32,8 @@ lifestories/
     ├── create-episode.mjs           # Interactive end-to-end episode wizard (ElevenLabs + HyperFrames)
     ├── new-episode.mjs              # One-command episode scaffolder
     ├── generate-audio.mjs           # Generate MP3 + synced SRT + chapters.json from .docx (ElevenLabs or IndicF5)
-    ├── sync-chapters.mjs            # Sync chapters.json timestamps into HyperFrames index.html & compositions/
+    ├── sync-chapters.mjs            # Sync chapters.json + B-roll/GIF/images into HyperFrames index.html & compositions/
+    ├── fetch-broll.mjs              # Fetch free Pixabay/Pexels videos, images & GIFs from broll_prompts.docx/.txt
     ├── create-short.mjs             # Interactive 9:16 YouTube Shorts / Reels creator (chapters/timestamps + burned-in SRT)
     ├── render-ffmpeg.mjs            # Fast direct FFmpeg 16:9 MP4 render (chapters + Ken Burns + audio + optional SRT)
     └── cloud-tts/                   # Modal / RunPod worker for open-source IndicF5 + CTC forced alignment
@@ -59,7 +61,7 @@ The wizard will interactively:
 2. Check `01_Script/` and `02_Audio/Final_Mix/` — if missing, pause and ask you to drop your script (or audio) and press Enter.
 3. Run an ElevenLabs `--dry-run` (0 credits), optionally test 1 chunk, and generate the `-14 LUFS` MP3 + synced `.srt`.
 4. Measure exact audio duration with `ffprobe`.
-5. Check `03_Assets/Chapters_PNG/` and `04_HyperFrames/assets/chapters/` — if missing, pause and ask you to add chapter images and press Enter.
+5. Check `03_Assets/Chapters_Visuals/` (or legacy `Chapters_PNG/`) and `04_HyperFrames/assets/chapters/` — if missing, pause and ask you to add chapter visuals and press Enter.
 6. Ask your options (HUD title, burned-in karaoke captions on/off, ambient background pad on/off, chapter durations).
 7. Wire `compositions/chXX.html`, `hud-overlay.html`, `captions.html` (if enabled), and `index.html`, then run `npm run check` and optionally launch `npm run dev` for live browser preview.
 
@@ -85,7 +87,7 @@ node scripts/create-short.mjs EP06_my-slug --doc Episodes/EP06_my-slug/01_Script
    ```
 2. **Drop your script & chapter artwork:**
    - Script (`.docx` / `.txt`) → `Episodes/EP02_my-slug/01_Script/`
-   - Chapter PNGs → `Episodes/EP02_my-slug/03_Assets/Chapters_PNG/` and `04_HyperFrames/assets/chapters/`
+   - Chapter visuals (`.png`, `.jpg`, `.mp4`, `.gif`, or `ch01/` folders) → `Episodes/EP02_my-slug/03_Assets/Chapters_Visuals/` (or fetch free stock with `node scripts/fetch-broll.mjs EP02_my-slug`)
 3. **Generate voiceover MP3 + synced SRT + chapter timestamps from the Word file:**
    Add `[chapter: 02 - Title]` markers or Word Heading styles (`Heading 1`/`Heading 2`) in your `.docx` (or `# Heading` in `.md`/`.txt`) to automatically output `03_Assets/chapters.json` and `03_Assets/youtube_chapters.txt` (`00:00 ...`) from TTS character alignment:
    ```bash

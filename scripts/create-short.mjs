@@ -582,7 +582,7 @@ WrapStyle: 1
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Noto Sans Malayalam,54,&H00FAF2E4,&H0041B8F5,&H00080D18,&H70080D18,1,0,0,0,100,100,0,0,4,14,0,2,80,80,380,1
+Style: Default,Noto Sans Malayalam,54,&H00FAF2E4,&H0041B8F5,&H00080D18,&H70080D18,1,0,0,0,100,100,0,0,4,14,0,2,80,80,600,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

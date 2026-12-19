@@ -274,7 +274,9 @@ async function main() {
 
   const scriptDir = path.join(epDir, "01_Script");
   const finalMixDir = path.join(epDir, "02_Audio", "Final_Mix");
-  const chaptersPngDir = path.join(epDir, "03_Assets", "Chapters_PNG");
+  const chaptersVisualsDir = path.join(epDir, "03_Assets", "Chapters_Visuals");
+  const chaptersLegacyDir = path.join(epDir, "03_Assets", "Chapters_PNG");
+  const chaptersPngDir = fs.existsSync(chaptersVisualsDir) ? chaptersVisualsDir : chaptersLegacyDir;
   const subDir = path.join(epDir, "03_Assets", "Subtitles");
   const hfDir = path.join(epDir, "04_HyperFrames");
   const hfAudioDir = path.join(hfDir, "assets", "audio");
@@ -316,7 +318,7 @@ async function main() {
   if (generateAudio) {
     while (true) {
       const allScripts = listFiles(scriptDir, /\.(docx|txt|md)$/i);
-      const mainScripts = allScripts.filter((f) => !/short/i.test(f));
+      const mainScripts = allScripts.filter((f) => !/(short|broll|visual|prompt)/i.test(f));
       const scripts = mainScripts.length ? mainScripts : allScripts;
       const mixes = listFiles(finalMixDir, /\.mp3$/i);
       if (scripts.length > 0) {
@@ -378,6 +380,69 @@ async function main() {
     if (genStatus !== 0) process.exit(genStatus);
   }
 
+  // 2b. Optional secondary language audio (Hindi, Tamil, English, etc.) via ElevenLabs
+  const genExtraLangs = await askYesNo(
+    "\nGenerate secondary language audio + .srt via ElevenLabs (e.g. HI, TA, EN)?",
+    false
+  );
+  if (genExtraLangs) {
+    const langsRaw = await ask("Language codes (comma-separated, e.g. HI, TA, EN)", "HI");
+    const langs = langsRaw
+      .split(",")
+      .map((s) => s.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, ""))
+      .filter(Boolean);
+
+    for (const lang of langs) {
+      const findLangScript = () => {
+        const re = new RegExp(`_${lang}\\.(docx|txt|md)$`, "i");
+        const found = listFiles(scriptDir, re);
+        return found.length ? path.join(scriptDir, found[0]) : "";
+      };
+
+      let langScript = findLangScript();
+      if (!langScript) {
+        console.log(`\nNo translated script (*_${lang}.docx/.txt/.md) found in 01_Script/.`);
+        const waitOrSkip = await ask(`Add *_${lang}.docx/.txt to 01_Script/ and press Enter (or type 'skip')`, "");
+        if (waitOrSkip.toLowerCase() !== "skip") {
+          langScript = findLangScript();
+        }
+      }
+
+      if (!langScript) {
+        console.log(`Skipping ${lang} (no *_${lang} script found).`);
+        continue;
+      }
+
+      console.log(`\nRunning ${lang} ElevenLabs dry-run (0 credits) using ${path.basename(langScript)}...`);
+      const dryLangStatus = runSync("node", [
+        path.join("scripts", "generate-audio.mjs"),
+        epFolderName,
+        "--provider",
+        "elevenlabs",
+        "--lang",
+        lang,
+        "--script",
+        langScript,
+        "--dry-run",
+      ]);
+      if (dryLangStatus !== 0) continue;
+
+      const proceedLang = await askYesNo(`Generate full ${lang} ElevenLabs audio + .srt now?`, true);
+      if (proceedLang) {
+        runSync("node", [
+          path.join("scripts", "generate-audio.mjs"),
+          epFolderName,
+          "--provider",
+          "elevenlabs",
+          "--lang",
+          lang,
+          "--script",
+          langScript,
+        ]);
+      }
+    }
+  }
+
   // 3. Measure exact audio duration
   console.log("\n--- Step 3: Audio Duration ---");
   const exactDuration = getAudioDuration(hfEpisodeMp3);
@@ -412,7 +477,7 @@ async function main() {
         for (const f of assetImgs) {
           fs.copyFileSync(path.join(chaptersPngDir, f), path.join(hfChaptersDir, f));
         }
-        console.log(`Synced ${assetImgs.length} image(s) from 03_Assets/Chapters_PNG/ -> 04_HyperFrames/assets/chapters/`);
+        console.log(`Synced ${assetImgs.length} image(s) from ${path.basename(chaptersPngDir)}/ -> 04_HyperFrames/assets/chapters/`);
       }
     }
 

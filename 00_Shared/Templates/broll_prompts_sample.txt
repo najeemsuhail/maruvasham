@@ -1,0 +1,14 @@
+# B-Roll & Visual Prompts Sample
+# Place a copy as 01_Script/broll_prompts.txt (or .docx) and run:
+#   node scripts/fetch-broll.mjs <EP_FOLDER>
+#
+# Format: <target>: <type>: <search keywords>
+#   target: 01, ch02, short01, short02, ...
+#   type:   video (16:9 or 9:16 .mp4), image (.jpg), or gif (.gif)
+#   multiple items on one line separated by ;
+
+01: video: indian classroom students; image: warm sunlit books
+ch02: image: vintage library books warm light
+03: gif: glowing lightbulb idea
+short01: video: stressed student studying night
+short02: image: sunrise over misty hills

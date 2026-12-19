@@ -16,7 +16,7 @@
      2. Whether to generate **Hindi / English translations, audio, or `.srt`** (always show `--dry-run` character counts before spending ElevenLabs credits; generate secondary language audio with `--lang HI` / `--lang EN`).
      3. Whether to also cut **9:16 YouTube Shorts / Reels** from the episode.
 4. **Ask for New Episode Images If Not Provided:**
-   - Check `Episodes/<EP>/03_Assets/Chapters_PNG/` (and `04_HyperFrames/assets/chapters/`) before wiring chapter compositions.
+   - Check `Episodes/<EP>/03_Assets/Chapters_Visuals/` (or legacy `Chapters_PNG/`) and `04_HyperFrames/assets/chapters/` before wiring chapter compositions.
    - If chapter images are missing, ask the user to upload/provide new images for the episode (and suggest chapter themes from the script if helpful). Do not reuse previous episodes' artwork or placeholder images without explicit user approval.
 5. **Secrets & Environment Safety:**
    - Never read, print, or expose `.env` contents in terminal output or chat.

@@ -167,8 +167,12 @@ if (chaptersJsonPath && !opts.fromIndex) {
       const rawChaps = chData?.chapters || [];
       if (rawChaps.length) {
         const imgRegex = /\.(png|jpe?g|webp)$/i;
-        let chDir = path.join(epDir, "03_Assets", "Chapters_PNG");
+        let chDir = path.join(epDir, "03_Assets", "Chapters_Visuals");
         let files = listFiles(chDir, imgRegex);
+        if (!files.length) {
+          chDir = path.join(epDir, "03_Assets", "Chapters_PNG");
+          files = listFiles(chDir, imgRegex);
+        }
         if (!files.length) {
           chDir = path.join(hfDir, "assets", "chapters");
           files = listFiles(chDir, imgRegex);
@@ -200,14 +204,18 @@ if (chaptersJsonPath && !opts.fromIndex) {
 // Fallback to chapter images folder
 if (!chapters.length) {
   const imgRegex = /\.(png|jpe?g|webp)$/i;
-  let chDir = path.join(epDir, "03_Assets", "Chapters_PNG");
+  let chDir = path.join(epDir, "03_Assets", "Chapters_Visuals");
   let files = listFiles(chDir, imgRegex);
+  if (!files.length) {
+    chDir = path.join(epDir, "03_Assets", "Chapters_PNG");
+    files = listFiles(chDir, imgRegex);
+  }
   if (!files.length) {
     chDir = path.join(hfDir, "assets", "chapters");
     files = listFiles(chDir, imgRegex);
   }
   if (!files.length) {
-    console.error("No chapter images found in 04_HyperFrames/assets/chapters/ or 03_Assets/Chapters_PNG/.");
+    console.error("No chapter images found in 03_Assets/Chapters_Visuals/, 03_Assets/Chapters_PNG/, or 04_HyperFrames/assets/chapters/.");
     process.exit(1);
   }
   const baseDur = Math.floor(totalDuration / files.length);

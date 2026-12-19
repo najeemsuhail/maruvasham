@@ -37,7 +37,7 @@ This creates `Episodes/<EP_CODE>_<slug>/` with `01_Script/`, `02_Audio/`, `03_As
 
 ## 3. Wire Chapters, Timeline & HUD
 Inside `Episodes/<EP_FOLDER>/04_HyperFrames/`:
-1. **Check chapter images first:** Inspect `Episodes/<EP_FOLDER>/03_Assets/Chapters_PNG/` and `04_HyperFrames/assets/chapters/`. If new chapter images have not been provided yet, **pause and ask the user to upload/provide the images** (optionally suggesting chapter concepts based on the script) before proceeding.
+1. **Check chapter visuals first:** Inspect `Episodes/<EP_FOLDER>/03_Assets/Chapters_Visuals/` (or legacy `Chapters_PNG/`) and `04_HyperFrames/assets/chapters/`. If new chapter visuals have not been provided yet, **pause and ask the user to upload/provide them** (or fetch free B-roll/images/GIFs via `node scripts/fetch-broll.mjs <EP_FOLDER>`) before proceeding.
 2. Once provided, copy/place the chapter PNGs in `assets/chapters/` and create/update `compositions/ch01.html` … `chXX.html` following `00_Shared/Brand_Kit/BRAND_DESIGN_SYSTEM.md`. If `chapters.json` exists, run `node scripts/sync-chapters.mjs <EP_FOLDER>` from the workspace root to wire exact story timestamps automatically.
 3. Update `index.html` with exact `data-duration`, audio `src`, and chapter `data-start` / `data-duration` timestamps (no burned-in captions track by default; the `.srt` in `03_Assets/Subtitles/` is kept for YouTube CC upload).
 4. Update `compositions/hud-overlay.html` with the episode title, finite GSAP waveform repeats, bottom-third waveform placement, and duration.

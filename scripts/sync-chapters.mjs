@@ -34,7 +34,9 @@ const epFolderName = path.basename(epDir);
 const hfDir = path.join(epDir, "04_HyperFrames");
 const hfAudioPath = path.join(hfDir, "assets", "audio", "episode.mp3");
 const hfChaptersDir = path.join(hfDir, "assets", "chapters");
-const assetsChaptersDir = path.join(epDir, "03_Assets", "Chapters_PNG");
+const assetsChaptersVisualsDir = path.join(epDir, "03_Assets", "Chapters_Visuals");
+const assetsChaptersLegacyDir = path.join(epDir, "03_Assets", "Chapters_PNG");
+const assetsChaptersDir = fs.existsSync(assetsChaptersVisualsDir) ? assetsChaptersVisualsDir : assetsChaptersLegacyDir;
 
 const MEDIA_RE = /\.(png|jpe?g|webp|gif|mp4|mov|webm|mkv)$/i;
 const VIDEO_RE = /\.(mp4|mov|webm|mkv)$/i;
@@ -218,7 +220,7 @@ if (assetMedia.length > 0) {
       fs.mkdirSync(path.dirname(dst), { recursive: true });
       fs.copyFileSync(path.join(assetsChaptersDir, rel), dst);
     }
-    console.log(`Synced ${assetMedia.length} visual(s) from 03_Assets/Chapters_PNG/ -> 04_HyperFrames/assets/chapters/`);
+    console.log(`Synced ${assetMedia.length} visual(s) from ${path.basename(assetsChaptersDir)}/ -> 04_HyperFrames/assets/chapters/`);
   }
 }
 

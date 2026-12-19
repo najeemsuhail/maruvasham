@@ -150,7 +150,7 @@ if (!scriptPath) {
   const allScripts = fs.existsSync(scriptDir)
     ? fs.readdirSync(scriptDir).filter((f) => /\.(docx|txt|md)$/i.test(f) && !f.startsWith("~$"))
     : [];
-  const mainScripts = allScripts.filter((f) => !/short/i.test(f));
+  const mainScripts = allScripts.filter((f) => !/(short|broll|visual|prompt)/i.test(f));
   const files = mainScripts.length ? mainScripts : allScripts;
   if (!files.length) {
     console.error(`No .docx/.txt/.md script found in ${scriptDir}`);
@@ -635,6 +635,7 @@ function formatYouTubeTime(sec, includeHours = false) {
 function inferTitleFromChapterImage(episodeDir, chapterNum) {
   const dirs = [
     path.join(episodeDir, "04_HyperFrames", "assets", "chapters"),
+    path.join(episodeDir, "03_Assets", "Chapters_Visuals"),
     path.join(episodeDir, "03_Assets", "Chapters_PNG"),
   ];
   const pad = String(chapterNum).padStart(2, "0");
